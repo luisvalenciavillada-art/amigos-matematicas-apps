@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Romanos Kids</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="view-lobby">
+  <main class="app">
+    <div id="lobbyShell" class="shell lobbyShell">
+      <section class="card lobbyCard">
+        <h1 class="lobbyTitle">Romanos Kids</h1>
+        <p class="lobbySubtitle">
+          Elige entre <strong>convertir</strong> o <strong>jugar por niveles</strong>. En el modo juego sumás puntos y, al completar los 12 niveles, recibís un código para el álbum <em>Amigos de las Matemáticas</em>.
+        </p>
+
+        <div class="lobbyAlbumPick">
+          <label class="lobbyAlbumPickLabel" for="albumRewardPick">¿Qué lámina querés al terminar todo?</label>
+          <select id="albumRewardPick" name="albumRewardPick" autocomplete="off">
+            <option value="rom" selected>Lámina números romanos</option>
+            <option value="dec">Lámina sistema decimal</option>
+          </select>
+          <p class="lobbyAlbumPickHint">
+            Elegí qué código recibís al completar los 12 niveles (si ya completaste una lámina, podés cambiar y apuntar a la otra).
+          </p>
+        </div>
+        <div class="lobbyChoices">
+          <button type="button" id="choosePracticeBtn" class="lobbyBtn lobbyBtnPractice">
+            Práctica libre
+            <span class="lobbyBtnHint">Convertidor, sin puntaje</span>
+          </button>
+          <button type="button" id="chooseGameBtn" class="lobbyBtn lobbyBtnGame">
+            Modo juego / competencia
+            <span class="lobbyBtnHint">12 niveles, puntos y código al final</span>
+          </button>
+        </div>
+
+        <div class="lobbyPortada" role="region" aria-labelledby="lobbyPortadaHint">
+          <p id="lobbyPortadaHint" class="lobbyPortadaHint">
+            Presioná en la pantalla para escuchar la instrucción.
+          </p>
+          <div class="lobbyPortadaFrame">
+            <button
+              type="button"
+              class="lobbyPortadaBtn"
+              id="lobbyInstructionBtn"
+              aria-describedby="lobbyPortadaHint"
+              aria-label="Escuchar la instrucción"
+            >
+              <img
+                class="lobbyPortadaImg"
+                src="./images/portada.png?v=2"
+                alt=""
+                width="800"
+                height="600"
+                decoding="async"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="practiceShell" class="shell practiceShell" hidden>
+      <header class="card hero practiceHero">
+        <h1>Práctica libre</h1>
+        <p>Arábigo ↔ romano, del 1 al 3999.</p>
+      </header>
+      <section id="converterSection" class="card converter">
+        <h3>Convertir</h3>
+        <p class="converterIntro">Escribí el número y tocá Convertir.</p>
+        <div class="converterGrid">
+          <div class="converterColumn" data-practice-field="arabic">
+            <label for="arabicInput">Arábigo</label>
+            <input
+              id="arabicInput"
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              autocomplete="off"
+            />
+            <button type="button" id="toRomanBtn">Convertir</button>
+          </div>
+          <div class="converterColumn" data-practice-field="roman">
+            <label for="romanInput">Romano</label>
+            <input
+              id="romanInput"
+              type="text"
+              inputmode="text"
+              maxlength="20"
+              autocomplete="off"
+            />
+            <button type="button" id="toArabicBtn">Convertir</button>
+          </div>
+        </div>
+        <p id="practiceKeypadHint" class="practiceKeypadHint" hidden>
+          Teclado para <strong id="practiceKeypadTargetLabel">número arábigo</strong>
+          <span class="practiceKeypadHintSub">Tocá el otro campo para cambiar de teclado.</span>
+        </p>
+        <div id="practiceKeypadWrap" class="practiceKeypadWrap" hidden>
+          <div
+            id="practiceKeypad"
+            class="keypad practiceKeypad"
+            role="group"
+            aria-label="Teclado de práctica"
+          ></div>
+        </div>
+        <p class="convertResultLabel">Resultado</p>
+        <div id="convertResult" class="convertResultBox convertResultPlaceholder" role="status" aria-live="polite"></div>
+      </section>
+      <div class="shellNav">
+        <button type="button" id="practiceToLobbyBtn" class="ghost">Menú principal</button>
+        <button type="button" id="practiceToGameBtn" class="ghost">Modo juego / competencia</button>
+      </div>
+    </div>
+
+    <div id="gameShell" class="shell gameShell" hidden>
+      <div class="playStatusBar" id="playStatusBar" aria-label="Estado del juego">
+        <div class="playStatusBarInner">
+          <span id="statusLevel">Nv. 1/12</span>
+          <span id="statusStreak" class="statusStreak" hidden></span>
+          <span id="statusScore">0 pts</span>
+          <span id="statusRound">0/4</span>
+        </div>
+        <div class="playStatusProgress"><div id="statusProgressFill"></div></div>
+      </div>
+
+      <header class="card hero">
+        <h1>Romanos Kids</h1>
+        <p>Aprende números romanos jugando — 12 niveles</p>
+        <div class="stats">
+          <span id="levelInfo">Nivel 1 de 12</span>
+          <span id="scoreInfo">Puntaje: 0</span>
+        </div>
+      </header>
+
+      <section class="card controls">
+        <div class="shellNav shellNavInline">
+          <button type="button" id="gameToPracticeBtn" class="ghost">Práctica libre</button>
+          <button type="button" id="gameToLobbyBtn" class="ghost">Menú principal</button>
+        </div>
+        <div id="freeModeSection" class="freeModeWrap" hidden>
+          <label for="mode">Modo de juego</label>
+          <select id="mode" name="romanokids-free-mode" autocomplete="off">
+            <option value="mixed" selected>Mixto</option>
+            <option value="toRoman">Arábigo → romano</option>
+            <option value="toArabic">Romano → arábigo</option>
+          </select>
+        </div>
+        <div id="devLevelReview" class="devLevelReview" hidden>
+          <p class="devLevelReviewNote">Revisión de contenido: elegí nivel e Ir. No guarda el salto de nivel; al jugar la ronda el avance sigue el flujo normal.</p>
+          <div class="devLevelReviewRow">
+            <label for="devLevelSelect">Nivel</label>
+            <select id="devLevelSelect" aria-label="Elegir nivel para revisar"></select>
+            <button type="button" id="devLevelGoBtn" class="ghost">Ir</button>
+          </div>
+        </div>
+        <button id="soundToggleBtn" class="ghost" type="button">Sonido: activado</button>
+        <button id="resetProgressBtn" class="ghost">Reiniciar progreso</button>
+      </section>
+
+      <section id="lessonSection" class="card lesson">
+        <div class="lessonHeader">
+          <h2 id="stageTitle">Lección</h2>
+          <button type="button" id="toggleLessonBtn" class="lessonToggle" aria-expanded="true" aria-controls="lessonBody">
+            Ocultar repaso
+          </button>
+        </div>
+        <div id="lessonBody" class="lessonBody">
+          <p id="lessonText">Cargando lección...</p>
+          <div id="symbolBoard" class="symbolBoard"></div>
+        </div>
+      </section>
+
+      <section class="card quiz">
+        <div id="quizPlaySurface" class="quizPlaySurface">
+          <h2 id="questionTitle">Pregunta 1</h2>
+          <p id="questionText">Cargando...</p>
+          <div id="questionPicto" class="questionPicto" hidden></div>
+          <div class="answerRow">
+            <div id="answerInput" class="answerDisplay" aria-live="polite"></div>
+            <button id="submitBtn" type="button">Responder</button>
+          </div>
+          <div id="choicePanel" class="choicePanel" hidden role="group" aria-label="Opciones de respuesta"></div>
+          <div id="keypad" class="keypad"></div>
+          <div class="quizFooterMeta">
+            <div class="progressWrap">
+              <div id="progressBar"></div>
+            </div>
+            <p id="roundInfo">0/4</p>
+            <p id="streakBadge" class="streakBadge" hidden></p>
+          </div>
+        </div>
+        <p id="feedback"></p>
+        <div id="albumCodeBanner" class="albumCodeBanner" hidden>
+          <p class="albumCodeBannerTitle">Tu código — álbum <em>Amigos de las Matemáticas</em></p>
+          <p class="albumCodeBannerSheet">
+            Lámina: <strong id="albumCodeSheetLabel">—</strong>
+          </p>
+          <div id="albumCodeValue" class="albumCodeValue" translate="no">—</div>
+          <p class="albumCodeBannerFoot">
+            Copiá o anotá el código para desbloquear una lámina en el álbum <em>Amigos de las Matemáticas</em>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

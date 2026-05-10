@@ -1,0 +1,14 @@
+[
+  { "nivel": 1, "tema": "I, V, X", "maximo": 20 },
+  { "nivel": 2, "tema": "I, V, X", "maximo": 60 },
+  { "nivel": 3, "tema": "Reglas basicas", "maximo": 100 },
+  { "nivel": 4, "tema": "Sustraccion IV IX", "maximo": 140 },
+  { "nivel": 5, "tema": "Sustraccion XL XC", "maximo": 220 },
+  { "nivel": 6, "tema": "Sustraccion CD CM", "maximo": 300 },
+  { "nivel": 7, "tema": "Casos y conversion", "maximo": 980 },
+  { "nivel": 8, "tema": "Grandes numeros en contexto", "maximo": 1680 },
+  { "nivel": 9, "tema": "Historia y anos", "maximo": 2380 },
+  { "nivel": 10, "tema": "Reto con situaciones", "maximo": 3000 },
+  { "nivel": 11, "tema": "Reto con situaciones", "maximo": 3600 },
+  { "nivel": 12, "tema": "Reto final", "maximo": 3999 }
+]

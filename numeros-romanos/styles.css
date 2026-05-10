@@ -1,0 +1,1234 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, #fff3b0 0%, transparent 35%),
+    radial-gradient(circle at 90% 0%, #c4f1ff 0%, transparent 30%),
+    linear-gradient(160deg, #ffd9a8 0%, #d9f2ff 55%, #e4dcff 100%);
+  color: #1e293b;
+}
+
+.app {
+  max-width: 840px;
+  margin: 20px auto;
+  /* Espacio extra abajo para barra de gestos / navegación en móvil */
+  padding: 0 12px calc(24px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 12px;
+}
+
+/* Barra compacta: nivel + puntaje + ronda (móvil; fija arriba al hacer scroll) */
+.playStatusBar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* Una pantalla con repaso cerrado; con repaso abierto se puede hacer scroll */
+  .playStatusBar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    margin: -2px -2px 0;
+    padding: max(8px, env(safe-area-inset-top, 0px)) 10px 7px;
+    background: #ffffffef;
+    backdrop-filter: blur(8px);
+    border-radius: 0 0 14px 14px;
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    box-shadow: 0 4px 12px #00000010;
+  }
+
+  .playStatusBarInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .playStatusBarInner span {
+    white-space: nowrap;
+  }
+
+  .playStatusProgress {
+    height: 5px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  #statusProgressFill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #22c55e, #14b8a6);
+    transition: width 0.2s ease;
+  }
+
+  /* Menos repetición: la barra ya muestra nivel y ronda */
+  .hero .stats {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 1.28rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+
+  .hero > p {
+    display: none;
+  }
+
+  .hero {
+    padding: 8px 12px;
+  }
+
+  .card {
+    padding: 11px 13px;
+    border-radius: 15px;
+  }
+
+  .controls {
+    gap: 7px;
+  }
+
+  .controls .ghost {
+    padding: 8px 11px;
+    font-size: 0.82rem;
+  }
+
+  .lessonHeader {
+    margin-bottom: 4px;
+  }
+
+  .lessonHeader h2 {
+    font-size: 0.98rem;
+    min-width: 0;
+  }
+
+  .lessonToggle {
+    padding: 7px 11px;
+    font-size: 0.82rem;
+  }
+
+  .quiz h2 {
+    font-size: 1.06rem;
+    margin: 0 0 6px;
+  }
+
+  #questionText {
+    font-size: 0.96rem;
+    line-height: 1.35;
+    margin: 0 0 7px;
+  }
+
+  .quizFooterMeta {
+    display: none;
+  }
+
+  .app {
+    gap: 7px;
+    margin-top: 6px;
+    margin-bottom: 8px;
+    padding-left: 11px;
+    padding-right: 11px;
+    padding-bottom: 20px;
+  }
+
+  .answerRow {
+    flex-direction: column;
+    gap: 8px;
+    margin: 6px 0;
+  }
+
+  .answerDisplay {
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: 1.02rem;
+  }
+
+  .keypad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 3px;
+  }
+
+  .keypad button {
+    padding: 10px 4px;
+    font-size: 0.92rem;
+  }
+
+  /* Última fila: Limpiar a todo el ancho */
+  .keypad button.ghostKey:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  #feedback {
+    min-height: 20px;
+    font-size: 0.94rem;
+    margin: 4px 0;
+    white-space: pre-line;
+    line-height: 1.45;
+  }
+
+  #feedback.bad.feedback--roundLost {
+    font-size: 1rem;
+    line-height: 1.55;
+    padding: 12px 14px;
+    margin: 8px 0 12px;
+  }
+
+  #submitBtn {
+    padding: 10px 16px;
+    font-size: 0.92rem;
+  }
+
+  .questionPicto {
+    margin: 6px 0 4px;
+  }
+
+  /* Repaso más compacto: menos salto al pasar al teclado del ejercicio */
+  .lessonBody .symbolBoard {
+    grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .lessonBody .symbolCard {
+    padding: 8px 10px;
+  }
+
+  .lessonBody .symbolCard b {
+    font-size: 1.12rem;
+  }
+
+  .lessonBody .symbolPicto {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 5px;
+  }
+
+  .lessonBody #lessonText {
+    font-size: 0.94rem;
+    line-height: 1.38;
+    margin: 0 0 8px;
+  }
+
+  .questionPictoImg {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+
+  /* Repaso abierto: más aire y scroll natural */
+  body.lesson-repaso-open .app {
+    gap: 10px;
+    padding-bottom: 36px;
+  }
+
+  body.lesson-repaso-open .lessonBody #lessonText {
+    font-size: 0.98rem;
+  }
+}
+
+.card {
+  background: #ffffffeb;
+  border-radius: 18px;
+  padding: 14px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 10px 28px #0000001f;
+}
+
+.hero h1 {
+  margin: 0 0 6px;
+  color: #8a1c1c;
+  font-size: 2rem;
+  letter-spacing: 0.4px;
+}
+
+.hero p {
+  margin: 0;
+  color: #334155;
+}
+
+.stats {
+  margin-top: 10px;
+  display: flex;
+  gap: 14px;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+
+.stats span {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shell[hidden] {
+  display: none !important;
+}
+
+/* Ilustración de portada debajo del menú (compacta; no compite con texto ni botones) */
+.lobbyPortada {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e8eef4;
+}
+
+.lobbyPortadaHint {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.35;
+}
+
+.lobbyPortadaFrame {
+  border-radius: 10px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.lobbyPortadaBtn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 10px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease;
+}
+
+.lobbyPortadaBtn:hover {
+  transform: translateY(-1px);
+}
+
+.lobbyPortadaBtn:active {
+  transform: translateY(0);
+}
+
+.lobbyPortadaBtn:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.lobbyPortadaImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(30dvh, 260px);
+  object-fit: contain;
+}
+
+/*
+ * Menú: la portada usa el hueco vertical que queda (cada pantalla / celular).
+ * El texto, lámina y botones no se encogen; solo crece el bloque de la imagen.
+ */
+body.view-lobby {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  min-height: 100dvh;
+}
+
+body.view-lobby .app {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+  margin-top: max(6px, env(safe-area-inset-top, 0px));
+  margin-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+}
+
+body.view-lobby .lobbyShell {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.view-lobby .lobbyCard {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.view-lobby .lobbyTitle,
+body.view-lobby .lobbySubtitle,
+body.view-lobby .lobbyAlbumPick,
+body.view-lobby .lobbyChoices {
+  flex-shrink: 0;
+}
+
+body.view-lobby .lobbyPortada {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.view-lobby .lobbyPortadaHint {
+  flex-shrink: 0;
+}
+
+body.view-lobby .lobbyPortadaFrame {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.view-lobby .lobbyPortadaBtn {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.view-lobby .lobbyPortadaImg {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center center;
+}
+
+@media (min-width: 641px) {
+  body.view-lobby .lobbyPortada {
+    min-height: min(24dvh, 320px);
+  }
+}
+
+/* Móvil: menos padding; la portada ya no se “pega” abajo — mismo centrado que en escritorio */
+@media (max-width: 640px) {
+  body.view-lobby .app {
+    margin-top: 4px;
+    margin-bottom: 4px;
+    padding-left: 11px;
+    padding-right: 11px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+
+  body.view-lobby .lobbyCard {
+    padding: 14px 12px 10px;
+  }
+
+  body.view-lobby .lobbyPortada {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  body.view-lobby .lobbyPortadaHint {
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+  }
+}
+
+.lobbyCard {
+  text-align: center;
+  padding: 22px 18px 26px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.lobbyTitle {
+  margin: 0 0 10px;
+  font-size: 1.85rem;
+  color: #8a1c1c;
+  letter-spacing: 0.02em;
+}
+
+.lobbySubtitle {
+  margin: 0 0 22px;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.lobbyAlbumPick {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff98;
+  border: 1px solid #e2e8f0;
+}
+
+.lobbyAlbumPickLabel {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.lobbyAlbumPick select {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+}
+
+.lobbyAlbumPickHint {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.lobbyChoices {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lobbyBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 16px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  color: #0f172a;
+  text-align: center;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.lobbyBtn:active {
+  transform: scale(0.98);
+}
+
+.lobbyBtnPractice {
+  background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%);
+  box-shadow: 0 8px 22px #0284c738;
+}
+
+.lobbyBtnGame {
+  background: linear-gradient(180deg, #fce7f3 0%, #f472b6 100%);
+  box-shadow: 0 8px 22px #db277738;
+}
+
+.lobbyBtnHint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.35;
+  max-width: 280px;
+}
+
+.practiceHero h1 {
+  font-size: 1.6rem;
+  margin: 0 0 6px;
+  color: #0369a1;
+}
+
+.practiceHero p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.shellNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 14px 0 6px;
+}
+
+.shellNavInline {
+  flex: 1 1 100%;
+  justify-content: flex-start;
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.freeModeWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.devLevelReview {
+  flex: 1 1 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px dashed #f59e0b;
+  background: #fffbeb;
+}
+
+.devLevelReviewNote {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #b45309;
+  line-height: 1.35;
+}
+
+.devLevelReviewRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.devLevelReviewRow label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.devLevelReviewRow select {
+  min-width: 120px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+/* El atributo hidden debe ganar a display:flex (algunos navegadores no lo respetan bien). */
+#freeModeSection[hidden] {
+  display: none !important;
+}
+
+#devLevelReview[hidden] {
+  display: none !important;
+}
+
+.converterIntro {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #475569;
+  font-weight: 500;
+}
+
+.convertResultLabel {
+  margin: 16px 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.convertResultBox {
+  min-height: 56px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.35;
+  border: 3px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.convertResultPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #94a3b8;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  border-style: dashed;
+}
+
+.convertResultOk {
+  background: linear-gradient(180deg, #ecfdf5 0%, #a7f3d0 100%);
+  border-color: #10b981;
+  color: #064e3b;
+  box-shadow: 0 6px 20px #10b9812e;
+}
+
+.convertResultErr {
+  background: linear-gradient(180deg, #fef2f2 0%, #fecaca 100%);
+  border-color: #ef4444;
+  color: #7f1d1d;
+  font-size: 1.02rem;
+  box-shadow: 0 6px 20px #ef44442a;
+}
+
+.lesson {
+  border-left: 8px solid #7c3aed;
+}
+
+.lessonHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.lessonHeader h2 {
+  margin: 0;
+  flex: 1;
+  min-width: 140px;
+}
+
+.lessonToggle {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+  box-shadow: 0 4px 10px #47556933;
+}
+
+.lessonBody {
+  margin-top: 8px;
+}
+
+#lessonBody[hidden] {
+  display: none !important;
+}
+
+.symbolBoard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.symbolCard {
+  border: 1px solid #d8b4fe;
+  border-radius: 12px;
+  padding: 10px;
+  background: linear-gradient(180deg, #fdf4ff 0%, #faf5ff 100%);
+  text-align: center;
+}
+
+.symbolCard b {
+  display: block;
+  font-size: 1.4rem;
+  color: #6d28d9;
+}
+
+.symbolPicto {
+  width: 52px;
+  height: 52px;
+  display: block;
+  margin: 0 auto 6px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.questionPicto {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 4px;
+}
+
+.questionPicto[hidden] {
+  display: none !important;
+}
+
+.questionPictoImg {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px #00000018;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+select,
+input,
+button {
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  font-size: 1rem;
+}
+
+button {
+  background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 14px #be123c40;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+button.ghost {
+  background: linear-gradient(180deg, #64748b 0%, #334155 100%);
+}
+
+.answerRow {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.answerDisplay {
+  flex: 1;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fffbeb;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.answerDisplay.empty {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.keypad {
+  margin: 8px 0 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keypad button {
+  padding: 12px 8px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+  box-shadow: 0 6px 14px #0284c733;
+}
+
+.keypad button.ghostKey {
+  background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+}
+
+.keypad[hidden],
+.choicePanel[hidden] {
+  display: none !important;
+}
+
+.choicePanel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+
+.choiceBtn {
+  min-height: 52px;
+  padding: 12px 10px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  color: #0f172a;
+  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+  box-shadow: 0 4px 14px #0284c72e;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.choiceBtn:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px #0284c724;
+}
+
+#feedback {
+  min-height: 24px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  white-space: pre-line;
+  line-height: 1.48;
+}
+
+.albumCodeBanner {
+  margin: 12px 0 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px dashed #a855f7;
+  background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%);
+}
+
+.albumCodeBanner[hidden] {
+  display: none !important;
+}
+
+.albumCodeBannerTitle {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #6b21a8;
+}
+
+.albumCodeBannerSheet {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+.albumCodeValue {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e9d5ff;
+  color: #1e1b4b;
+}
+
+.albumCodeBannerFoot {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Último nivel completado: solo felicitación, código y controles */
+#gameShell.all-levels-complete #lessonSection,
+#gameShell.all-levels-complete .quizPlaySurface,
+#gameShell.all-levels-complete #freeModeSection,
+#gameShell.all-levels-complete #devLevelReview {
+  display: none !important;
+}
+
+.ok {
+  color: #166534;
+  animation: pop 0.25s ease-out;
+}
+
+.bad {
+  color: #b91c1c;
+  animation: shake 0.25s ease-out;
+}
+
+/** Mensaje largo al perder la ronda: tono más suave y legible en móvil */
+#feedback.bad.feedback--roundLost {
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 1.06rem;
+  line-height: 1.58;
+  letter-spacing: 0.015em;
+  color: #9f1239;
+  margin: 10px 0 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff7f7 0%, #fff1f2 100%);
+  border: 1px solid #fecdd3;
+  box-shadow: 0 2px 12px rgba(190, 18, 60, 0.06);
+  animation: none;
+}
+
+.progressWrap {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #22c55e, #10b981, #06b6d4);
+  transition: width 0.25s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+.converterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.converterGrid label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.converterColumn {
+  border-radius: 14px;
+  padding: 10px;
+  margin: -10px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.converterColumn.is-active {
+  border-color: #0ea5e9;
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+}
+
+.converter input[readonly] {
+  cursor: pointer;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.practiceKeypadHint {
+  margin: 12px 0 4px;
+  font-size: 0.82rem;
+  color: #475569;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.practiceKeypadHintSub {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.practiceKeypadWrap {
+  margin-bottom: 4px;
+}
+
+.practiceKeypad {
+  margin-top: 0;
+}
+
+/* Móvil: este bloque va al final para ganar a .card, .hero h1, .answerDisplay, etc. */
+@media (max-width: 640px) {
+  .card {
+    padding: 11px 13px;
+    border-radius: 15px;
+  }
+
+  .hero h1 {
+    font-size: 1.28rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+
+  .lessonHeader {
+    margin-bottom: 4px;
+  }
+
+  .lessonHeader h2 {
+    font-size: 0.98rem;
+    min-width: 0;
+  }
+
+  .lessonToggle {
+    padding: 7px 11px;
+    font-size: 0.82rem;
+  }
+
+  .controls {
+    gap: 7px;
+  }
+
+  .controls .ghost {
+    padding: 8px 11px;
+    font-size: 0.82rem;
+  }
+
+  .answerRow {
+    flex-direction: column;
+    gap: 8px;
+    margin: 6px 0;
+  }
+
+  .answerDisplay {
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: 1.02rem;
+  }
+
+  .keypad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 6px 0 10px;
+    padding-bottom: 3px;
+  }
+
+  .keypad button {
+    padding: 10px 4px;
+    font-size: 0.92rem;
+  }
+
+  .practiceKeypadHint {
+    font-size: 0.78rem;
+    margin: 10px 0 2px;
+  }
+
+  .converterColumn {
+    padding: 8px;
+    margin: -8px;
+  }
+
+  .choicePanel {
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+
+  .choiceBtn {
+    min-height: 48px;
+    font-size: 1.02rem;
+    padding: 10px 8px;
+  }
+
+  #feedback {
+    min-height: 20px;
+    font-size: 0.94rem;
+    margin: 4px 0;
+    white-space: pre-line;
+    line-height: 1.48;
+  }
+}
+
+/* Racha de aciertos */
+.statusStreak {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ea580c;
+  flex: 0 1 auto;
+}
+
+.streakBadge {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ea580c;
+  text-align: center;
+}
+
+/* Celebración al subir de nivel / victoria final */
+.celebrationOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 400;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.celebrationOverlay--on {
+  opacity: 1;
+}
+
+.celebrationOverlay--out {
+  opacity: 0;
+}
+
+.celebrationFlash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 30% 70%, rgba(251, 191, 36, 0.25) 0%, transparent 40%);
+  animation: celebrationFlashAnim 1s ease-out forwards;
+}
+
+@keyframes celebrationFlashAnim {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.confettiPiece {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.08);
+  opacity: 0.92;
+  animation-name: confettiFall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(105vh) translateX(var(--drift, 0px)) rotate(720deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebrationOverlay {
+    display: none !important;
+  }
+}
